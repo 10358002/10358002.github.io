@@ -1,7 +1,7 @@
 // LINE Bot webhook — Google Apps Script
 
 const LINE_REPLY_URL = 'https://api.line.me/v2/bot/message/reply';
-const LINE_TOKEN_PROPERTY = 'LINE_CHANNEL_ACCESS_TOKEN';
+const LINE_TOKEN_PROPERTY = 'ECw4k677XJiuAnrDAsR4bGIa5vOtKOG9E+UUUxTgpsBGsekKL6NtJ7BkdWTsQGbQD5PL1+Cd77yVvrEtBXhzE4+G8x8cDoMzZsea7HeB2AK7Rk++PRfmbRqGat0XFIXvMfjuZHkCIAcXsCV9X3TgKAdB04t89/1O/w1cDnyilFU=';
 
 function doPost(e) {
   const rawBody = e && e.postData && e.postData.contents
