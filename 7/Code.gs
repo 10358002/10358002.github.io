@@ -1,6 +1,7 @@
 // LINE Bot webhook — Google Apps Script
 
 const LINE_REPLY_URL = 'https://api.line.me/v2/bot/message/reply';
+const LINE_TOKEN_PROPERTY = 'LINE_CHANNEL_ACCESS_TOKEN';
 
 function doPost(e) {
   const rawBody = e && e.postData && e.postData.contents
@@ -95,10 +96,10 @@ function getMessageText(message) {
 
 function replyToLine(replyToken, text) {
   const accessToken = PropertiesService.getScriptProperties()
-    .getProperty('LINE_CHANNEL_ACCESS_TOKEN');
+    .getProperty(LINE_TOKEN_PROPERTY);
 
   if (!accessToken) {
-    throw new Error('尚未設定 LINE_CHANNEL_ACCESS_TOKEN');
+    throw new Error('尚未設定 ' + LINE_TOKEN_PROPERTY);
   }
 
   const response = UrlFetchApp.fetch(LINE_REPLY_URL, {
